@@ -1,0 +1,78 @@
+ZHANI DEPOT - Guide d'installation et d'utilisation
+==================================================
+
+Tout est dans ce dossier : l'application et vos donnees.
+Rien a installer sur l'ordinateur. Windows 8.1, 10 ou 11 (64 bits) est necessaire.
+
+
+1. INSTALLATION (une seule fois)
+--------------------------------
+1. Copiez le dossier "ZhaniDepot" a un endroit fixe, par exemple  C:\ZhaniDepot
+   (evitez le Bureau ou une cle USB : le dossier doit rester au meme endroit).
+2. Double-cliquez sur  "Installer.bat".
+3. Choisissez votre nom d'utilisateur et votre mot de passe.
+   Le mot de passe ne s'affiche pas pendant la saisie : c'est normal.
+4. Repondez "o" si vous voulez que ZHANI DEPOT se lance tout seul au demarrage de Windows.
+5. L'application s'ouvre dans le navigateur. Connectez-vous.
+6. Allez dans  Factures > Parametres de facturation  et remplissez les informations
+   de votre societe (nom, adresse, matricule fiscal...). Elles apparaissent sur les factures.
+
+
+2. UTILISATION QUOTIDIENNE
+--------------------------
+- Lancer :  double-cliquez sur le raccourci "ZHANI DEPOT" du Bureau.
+  Le navigateur s'ouvre sur  http://localhost:5000
+- Une fenetre noire reste ouverte : c'est le moteur de l'application.
+  Ne la fermez pas pendant que vous travaillez (vous pouvez la reduire).
+- Arreter :  fermez la fenetre noire.
+- Si le navigateur a ete ferme, relancez simplement le raccourci : il rouvre la page.
+
+
+3. SAUVEGARDES
+--------------
+- A chaque lancement (une fois par jour), une copie de vos donnees est faite
+  dans le dossier  "backups"  (les 14 derniers jours sont gardes).
+- IMPORTANT : copiez regulierement le dossier "backups" sur une cle USB
+  ou un disque externe. Si l'ordinateur tombe en panne, c'est votre seule copie.
+
+Restaurer une sauvegarde :
+  1. Fermez ZHANI DEPOT (fermez la fenetre noire).
+  2. Renommez le dossier  data  en  data-ancien.
+  3. Creez un nouveau dossier vide nomme  data.
+  4. Clic droit sur la sauvegarde voulue (ex. backups\2026-11-12.zip)
+     > "Extraire tout..." et choisissez le nouveau dossier  data  comme destination.
+     Le fichier  data\depot.sqlite3  apparait.
+  5. Relancez ZHANI DEPOT.
+
+
+4. CHANGER D'ORDINATEUR
+-----------------------
+Fermez ZHANI DEPOT, copiez tout le dossier ZhaniDepot sur le nouvel ordinateur,
+puis double-cliquez sur "Installer.bat" pour recreer le raccourci.
+Vos donnees et vos identifiants sont dans le dossier : rien n'est perdu.
+
+
+5. MOT DE PASSE OUBLIE
+----------------------
+Double-cliquez sur  "Changer le mot de passe.bat", puis relancez ZHANI DEPOT.
+
+
+6. CONTENU DU DOSSIER
+---------------------
+  ZhaniDepot.bat                 lance l'application
+  Installer.bat                  installation (raccourcis, identifiants)
+  Changer le mot de passe.bat    nouveaux identifiants
+  Diagnostic.bat                 rapport en cas de probleme
+  data\                          VOS DONNEES (depot.sqlite3) - ne pas supprimer
+  backups\                       sauvegardes automatiques
+  config\                        identifiants et reglages - ne pas partager
+  app\, runtime\, launcher\      programme (remplace lors des mises a jour)
+
+
+7. PROBLEMES
+------------
+- "le port 5000 est utilise" : un autre programme utilise ce port. Ouvrez
+  config\settings.env avec le Bloc-notes et remplacez PORT=5000 par PORT=5050,
+  puis utilisez l'adresse  http://localhost:5050
+- Autre probleme : double-cliquez sur "Diagnostic.bat". Il cree un fichier
+  diagnostic.txt : envoyez-le a votre fournisseur.
