@@ -37,18 +37,14 @@ export const PageHead = ({ title, subtitle, action }) => (
 );
 
 export const Empty = ({ text = '', icon: Icon = Inbox }) => (
-  <div className="empty"><div className="empty-ic"><Icon size={26} /></div>{text}</div>
+  <div className="empty"><div className="empty-ic"><Icon size={22} /></div>{text}</div>
 );
 
 export const ErrorBox = ({ msg }) => (msg ? <div className="error">{msg}</div> : null);
 
-const palette = ['#0e9aa7', '#2f6fb5', '#f26b4f', '#7c5cd6', '#1c9a62', '#d98a1c'];
-export function Avatar({ name = '?', size = 36 }) {
-  let h = 0;
-  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const c = palette[h % palette.length];
+export function Avatar({ name = '?', size = 32 }) {
   return (
-    <span className="avatar-sm" style={{ width: size, height: size, background: c + '22', color: c, fontSize: size * 0.4 }}>
+    <span className="avatar-sm" style={{ width: size, height: size, fontSize: size * 0.4 }}>
       {name.trim()[0]?.toUpperCase() || '?'}
     </span>
   );

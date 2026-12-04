@@ -36,16 +36,8 @@ export default function Login() {
         <LanguageSwitcher />
         <button className="icon-btn" onClick={toggle} title={t('toggleTheme')}>{theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
       </div>
-      <div className="login-art">
-        <div className="bubbles"><i /><i /><i /><i /><i /></div>
-        <div className="brand big"><img className="brand-logo" src="/logo.svg" alt="" /> <span>ZHANI DEPOT</span></div>
-        <h2>{t('loginTagline')}</h2>
-        <p>{t('loginSub')}</p>
-        <svg className="waves" viewBox="0 0 1200 120" preserveAspectRatio="none">
-          <path className="w1" d="M0,60 C150,100 350,0 600,50 C850,100 1050,10 1200,60 L1200,120 L0,120 Z" />
-          <path className="w2" d="M0,80 C200,30 400,110 600,70 C800,30 1000,100 1200,70 L1200,120 L0,120 Z" />
-        </svg>
-      </div>
+      <div className="login-box">
+      <div className="brand"><img className="brand-logo" src="/logo.svg" alt="" /> <span>{t('appName')}</span></div>
       <form className="login-card" onSubmit={submit}>
         <h1>{t('welcomeBack')}</h1>
         <p className="muted">{t('signInSub')}</p>
@@ -60,6 +52,8 @@ export default function Login() {
         </label>
         <button className="btn primary full" disabled={busy}>{busy ? t('signingIn') : t('signIn')}</button>
       </form>
+      <p className="login-note">{t('privateText')}</p>
+      </div>
     </div>
   );
 }

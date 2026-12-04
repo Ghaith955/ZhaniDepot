@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../api';
 import { fmt, fmtDate, useNewParam, errText, invoiceTotals } from '../utils';
 import { useUI } from '../components/UIProvider.jsx';
-import { Modal, Field, PageHead, Empty, ErrorBox, Avatar } from '../components/ui.jsx';
+import { Modal, Field, PageHead, Empty, ErrorBox } from '../components/ui.jsx';
 import { downloadInvoice } from '../invoicePdf';
 
 const newForm = () => ({ client: '', paid: '', lines: [{ product: '', quantity: 1 }] });
@@ -61,7 +61,7 @@ export default function Orders() {
                     <tr key={o._id}>
                       <td className="nowrap"><b>{o.invoiceNumber}</b></td>
                       <td className="nowrap">{fmtDate(o.createdAt)}</td>
-                      <td><div className="name-cell"><Avatar name={cname} size={32} /><strong>{cname}</strong></div></td>
+                      <td><div className="name-cell"><strong>{cname}</strong></div></td>
                       <td className="muted">{o.items.map((i) => `${i.quantity}× ${name(i.product)}`).join(', ')}</td>
                       <td><b>{fmt(o.total)}</b></td>
                       <td>{fmt(o.paid)}</td>

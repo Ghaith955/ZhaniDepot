@@ -5,7 +5,7 @@
 Sources:  frontend/public/logo.svg       (colour: app, favicon, Windows shortcut)
           frontend/public/logo-mono.svg  (black & white: printed on invoices)
 Outputs:  frontend/public/favicon.ico, frontend/public/logo-192.png, frontend/public/logo-512.png
-          tools/release/ZhaniDepot.ico   (desktop shortcut of the all-in-one folder)
+          tools/release/ZhaniEaux.ico   (desktop shortcut of the all-in-one folder)
           frontend/src/logoMono.js       (PNG embedded for the PDF invoices)
 Needs Microsoft Edge (to render SVG) and Pillow (dev only: pip install Pillow).
 """
@@ -50,7 +50,7 @@ def main():
     mono = render(PUBLIC / 'logo-mono.svg')
 
     ico_sizes = [(s, s) for s in (16, 24, 32, 48, 64, 128, 256)]
-    color.save(ROOT / 'tools' / 'release' / 'ZhaniDepot.ico', sizes=ico_sizes)
+    color.save(ROOT / 'tools' / 'release' / 'ZhaniEaux.ico', sizes=ico_sizes)
     color.save(PUBLIC / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
     for s in (192, 512):
         color.resize((s, s), Image.LANCZOS).save(PUBLIC / f'logo-{s}.png', optimize=True)

@@ -17,6 +17,7 @@ function applyLang(code) {
   const l = LANGS.find((x) => x.code === code) || LANGS[0];
   document.documentElement.lang = l.code;
   document.documentElement.dir = l.dir;
+  document.title = l.code === 'ar' ? 'زهاني للمياه' : 'Zhani Eaux';
 }
 
 i18n.use(initReactI18next).init({

@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <title>ZHANI DEPOT (black and white, for invoices)</title>
-  <rect width="512" height="512" rx="116" fill="#000000"/>
-  <path d="M256 70 C256 70 118 228 118 318 A138 138 0 0 0 394 318 C394 228 256 70 256 70 Z" fill="#ffffff"/>
-  <path d="M190 250 H322 V284 L240 372 H324 V406 H188 V372 L270 284 H190 Z" fill="#000000"/>
+  <title>Zhani Eaux (black and white, for invoices)</title>
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <g fill="#ffffff">
+    <circle cx="160" cy="200" r="50"/><circle cx="256" cy="200" r="50"/><circle cx="352" cy="200" r="50"/>
+    <circle cx="160" cy="312" r="50"/><circle cx="256" cy="312" r="50"/>
+  </g>
+  <circle cx="352" cy="312" r="40" fill="none" stroke="#ffffff" stroke-width="20"/>
 </svg>

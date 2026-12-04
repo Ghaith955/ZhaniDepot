@@ -5,7 +5,7 @@ import { api } from '../api';
 import { fmt, fmtDate, useNewParam, errText, invoiceTotals } from '../utils';
 import { downloadInvoice } from '../invoicePdf';
 import { useUI } from '../components/UIProvider.jsx';
-import { Modal, Field, PageHead, Empty, ErrorBox, Avatar } from '../components/ui.jsx';
+import { Modal, Field, PageHead, Empty, ErrorBox } from '../components/ui.jsx';
 
 const newForm = () => ({ supplier: '', supplierRef: '', paid: '', lines: [{ product: '', quantity: 1, unitCost: '' }] });
 
@@ -61,7 +61,7 @@ export default function Purchases() {
                   <tr key={p._id}>
                     <td className="nowrap"><b>{p.invoiceNumber}</b>{p.supplierRef && <small className="muted block">{t('supplierRef')}: {p.supplierRef}</small>}</td>
                     <td className="nowrap">{fmtDate(p.createdAt)}</td>
-                    <td><div className="name-cell"><Avatar name={p.supplier} size={32} /><strong>{p.supplier}</strong></div></td>
+                    <td><div className="name-cell"><strong>{p.supplier}</strong></div></td>
                     <td className="muted">{p.items.map((i) => `${i.quantity}× ${i.product?.name || '?'}`).join(', ')}</td>
                     <td><b>{fmt(p.total)}</b></td>
                     <td>{fmt(p.paid)}</td>

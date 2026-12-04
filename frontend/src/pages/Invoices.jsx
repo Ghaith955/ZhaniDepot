@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../api';
 import { fmt, fmtDate, errText, useUrlFilters } from '../utils';
 import { useUI } from '../components/UIProvider.jsx';
-import { Modal, Field, PageHead, Empty, ErrorBox, Avatar } from '../components/ui.jsx';
+import { Modal, Field, PageHead, Empty, ErrorBox } from '../components/ui.jsx';
 import { downloadInvoice } from '../invoicePdf';
 
 export default function Invoices() {
@@ -91,7 +91,7 @@ export default function Invoices() {
         <div className="inv-summary">
           <span>{t('invoicesCount', { n: shown.length })}</span>
           <span>{t('totalHT')}: <b>{fmt(sum('totalHT'))}</b></span>
-          <span>{t('vat')}: <b>{fmt(sum('totalVAT'))}</b></span>
+          {sum('totalVAT') > 0 && <span>{t('vat')}: <b>{fmt(sum('totalVAT'))}</b></span>}
           <span>{t('netToPay')}: <b>{fmt(sum('total'))}</b></span>
           <span>{t('remaining')}: <b className={unpaid > 0 ? 'text-red' : ''}>{fmt(unpaid)}</b></span>
         </div>
@@ -114,7 +114,7 @@ export default function Invoices() {
                     <tr key={i._id}>
                       <td className="nowrap"><b>{i.invoiceNumber}</b>{i.supplierRef && <small className="muted block">{t('supplierRef')}: {i.supplierRef}</small>}</td>
                       <td className="nowrap">{fmtDate(i.createdAt)}</td>
-                      <td><div className="name-cell"><Avatar name={name} size={32} /><strong>{name}</strong></div></td>
+                      <td><div className="name-cell"><strong>{name}</strong></div></td>
                       <td>{fmt(i.totalHT)}</td>
                       <td className="muted">{fmt(i.totalVAT)}</td>
                       <td><b>{fmt(i.total)}</b></td>

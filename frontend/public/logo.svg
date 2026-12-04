@@ -1,20 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <title>ZHANI DEPOT</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b2a4a"/>
-      <stop offset="1" stop-color="#0e9aa7"/>
-    </linearGradient>
-    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#dff6f8"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
-  <!-- water drop -->
-  <path d="M256 70 C256 70 118 228 118 318 A138 138 0 0 0 394 318 C394 228 256 70 256 70 Z" fill="url(#drop)"/>
-  <!-- Z monogram cut into the drop -->
-  <path d="M190 250 H322 V284 L240 372 H324 V406 H188 V372 L270 284 H190 Z" fill="url(#bg)"/>
-  <!-- small shine -->
-  <path d="M160 312 C160 268 196 214 222 180" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity=".55"/>
+  <title>Zhani Eaux</title>
+  <rect width="512" height="512" rx="112" fill="#0f2740"/>
+  <g fill="#c9dbe8">
+    <circle cx="160" cy="200" r="50"/><circle cx="256" cy="200" r="50"/><circle cx="352" cy="200" r="50"/>
+    <circle cx="160" cy="312" r="50"/><circle cx="256" cy="312" r="50"/>
+  </g>
+  <circle cx="352" cy="312" r="50" fill="#2fb5c0"/>
 </svg>

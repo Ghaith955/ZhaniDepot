@@ -1,4 +1,4 @@
-# ZHANI DEPOT - Frontend (React + Vite)
+# Zhani Eaux (زهاني للمياه) - Frontend (React + Vite)
 
 1. Make sure the Django server is running (see ../server/README.md).
 2. In this folder:

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Package, Users, ShoppingCart, Truck, FileText, LogOut, Plus,
-  UserPlus, PackagePlus, Lock, Sun, Moon, Bell, Menu, PanelLeftClose
+  UserPlus, PackagePlus, Sun, Moon, Bell, Menu, PanelLeftClose
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { api, setToken } from '../api';
@@ -49,28 +49,22 @@ export default function Layout() {
       <aside className={'sidebar' + (mobile ? ' open' : '')}>
         <div className="brand">
           <img className="brand-logo" src="/logo.svg" alt="" />
-          <span className="lbl">ZHANI DEPOT</span>
+          <span className="lbl">{t('appName')}</span>
         </div>
 
         <nav>
           {nav.map(({ to, key, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} className="nav-item" title={t(key)}>
-              <Icon size={19} /> <span className="lbl">{t(key)}</span>
+              <Icon size={18} /> <span className="lbl">{t(key)}</span>
             </NavLink>
           ))}
         </nav>
 
         <div className="quick">
-          <div className="quick-title">{t('quickActions')} <Plus size={14} /></div>
+          <div className="quick-title">{t('quickActions')}</div>
           {quick.map(({ to, key, icon: Icon }) => (
             <Link key={to} to={to} className="quick-item"><Icon size={15} /> <span>{t(key)}</span></Link>
           ))}
-        </div>
-
-        <div className="promo">
-          <Lock size={18} />
-          <strong>{t('privateLocal')}</strong>
-          <p>{t('privateText')}</p>
         </div>
       </aside>
 
@@ -88,12 +82,8 @@ export default function Layout() {
               <Bell size={19} />
               {low > 0 && <span className="bell-badge">{low}</span>}
             </Link>
-            <Link to="/orders?new=1" className="round-btn" title={t('newOrder')}><Plus size={18} /></Link>
-            <div className="user">
-              <div className="avatar">{t('owner')[0]}</div>
-              <div className="user-txt"><strong>{t('owner')}</strong><small>{t('depotManager')}</small></div>
-            </div>
             <button className="icon-btn" onClick={logout} title={t('logout')}><LogOut size={18} /></button>
+            <Link to="/orders?new=1" className="btn primary" title={t('newOrder')}><Plus size={16} /><span className="btn-label">{t('newOrder')}</span></Link>
           </div>
         </header>
         <main className="content" key={location.pathname}><Outlet /></main>

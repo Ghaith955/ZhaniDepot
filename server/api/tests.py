@@ -94,3 +94,15 @@ class ApiTests(TestCase):
         self.call('put', '/clients/' + self.cli['_id'], {**c, 'name': 'Cafe 2', 'balance': 0}, status=200)
         c2 = self.call('get', '/clients/' + self.cli['_id'])
         self.assertEqual((c2['name'], c2['balance']), ('Cafe 2', 5.76))
+
+    def test_vat_rate_is_adjustable_and_kept_per_invoice(self):
+        self.call('put', '/settings', {'vatRate': 0, 'stampDuty': 0}, status=200)
+        o0 = self.call('post', '/orders', {'client': self.cli['_id'], 'items': [{'product': self.product['_id'], 'quantity': 10}]}, status=201)
+        self.assertEqual((o0['vatRate'], o0['totalVAT'], o0['totalHT'], o0['totalTTC']), (0, 0, 47.6, 47.6))
+        self.call('put', '/settings', {'vatRate': 19}, status=200)
+        o19 = self.call('post', '/orders', {'client': self.cli['_id'], 'items': [{'product': self.product['_id'], 'quantity': 10}]}, status=201)
+        self.assertEqual(o19['vatRate'], 19)
+        self.assertGreater(o19['totalVAT'], 0)
+        first = next(o for o in self.call('get', '/orders') if o['_id'] == o0['_id'])
+        self.assertEqual((first['vatRate'], first['totalVAT']), (0, 0))   # old invoice keeps its rate
+        self.call('put', '/settings', {'vatRate': 101}, status=400)

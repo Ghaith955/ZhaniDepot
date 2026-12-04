@@ -1,0 +1,104 @@
+ZHANI EAUX - Gestion du dépôt d'eau et de boissons
+=================================================
+
+Rien à installer, pas besoin d'Internet. Windows 10 ou 11 (64 bits).
+Guide illustré : dossier « Guides » (ouvrez Guide.html).
+
+
+1. COPIER SUR LE PC (recommandé)
+--------------------------------
+Travailler directement sur la clé USB est possible, mais si la clé est retirée
+pendant l'utilisation, les dernières données peuvent être perdues.
+
+  1. Branchez la clé USB.
+  2. Copiez le dossier « ZhaniEaux » entier sur le PC
+     (par exemple sur le Bureau, ou dans C:\ZhaniEaux).
+  3. Utilisez ensuite toujours cette copie. Gardez la clé comme secours.
+
+
+2. DÉMARRER
+-----------
+  1. Ouvrez le dossier « ZhaniEaux ».
+  2. Double-cliquez sur « Lancer l'application ».
+  3. La première fois seulement, une fenêtre vous demande de choisir votre
+     nom d'utilisateur et votre mot de passe (le mot de passe ne s'affiche pas
+     pendant la saisie : c'est normal).
+  4. L'application s'ouvre dans sa propre fenêtre après quelques secondes.
+     Le programme tourne en arrière-plan, sans fenêtre noire : fermer la
+     fenêtre de l'application ne l'arrête pas (un double-clic la rouvre).
+
+Ensuite : Factures > Paramètres de facturation (nom, adresse, matricule
+fiscal, TVA). La TVA est à 0 % par défaut ; vous pouvez la changer à tout
+moment, les factures déjà faites gardent leur taux.
+
+Au premier démarrage, un raccourci « Zhani Eaux » est créé sur le Bureau :
+ensuite, double-cliquez simplement dessus. (Pas de raccourci si l'application
+est lancée depuis la clé USB.)
+
+
+3. ARRÊTER
+----------
+  Double-cliquez sur « Arrêter l'application ».
+  (L'arrêt du PC arrête aussi le programme.)
+  Pensez à arrêter l'application avant de retirer la clé USB.
+
+
+4. SAUVEGARDER
+--------------
+  - Une sauvegarde automatique est faite au premier démarrage de chaque
+    journée (les 30 dernières sont gardées).
+  - Sauvegarde à la main : double-cliquez sur « Sauvegarder ».
+  - Les sauvegardes sont dans le dossier « sauvegardes » (fichiers datés).
+  - Copiez régulièrement ce dossier sur une clé USB ou un disque externe.
+
+  Revenir à une sauvegarde : double-cliquez sur « Restaurer une sauvegarde »,
+  choisissez le numéro, tapez OUI. Les données actuelles sont copiées avant.
+
+
+5. SI WINDOWS AFFICHE UN AVERTISSEMENT
+--------------------------------------
+  - « Windows a protégé votre ordinateur » (SmartScreen) :
+    cliquez sur « Informations complémentaires » puis « Exécuter quand même ».
+  - L'antivirus pose une question sur python.exe : c'est le moteur de
+    l'application (signé par la Python Software Foundation). Autorisez-le.
+  - Le pare-feu Windows ne devrait rien demander : l'application ne
+    communique qu'avec ce PC. S'il pose une question, choisissez « Annuler ».
+
+
+6. METTRE À JOUR
+----------------
+  Vous recevez un fichier « Mise a jour Zhani Eaux ….zip » :
+  glissez-le sur « Mettre à jour », tapez OUI. L'application redémarre.
+  Vos données et vos sauvegardes ne sont jamais touchées, et une
+  sauvegarde est faite automatiquement avant la nouvelle version.
+
+
+7. MOT DE PASSE OUBLIÉ
+----------------------
+  Double-cliquez sur « Changer le mot de passe », puis relancez l'application.
+
+
+8. EN CAS DE PROBLÈME
+---------------------
+  - L'application ne s'ouvre pas : double-cliquez sur « Arrêter l'application »,
+    attendez 5 secondes, puis sur « Lancer l'application ».
+  - Toujours bloqué : redémarrez le PC et relancez.
+  - Double-cliquez sur « Diagnostic » : il crée le fichier diagnostic.txt,
+    à envoyer à votre fournisseur. Le détail des erreurs est aussi dans
+    donnees\journal.txt.
+
+
+CONTENU DU DOSSIER
+------------------
+  Lancer l'application       démarrer
+  Arrêter l'application      arrêter
+  Sauvegarder                faire une sauvegarde maintenant
+  Restaurer une sauvegarde   revenir à une sauvegarde
+  Mettre à jour              installer une nouvelle version (fichier .zip reçu)
+  Changer le mot de passe    nouvel identifiant ou mot de passe
+  Diagnostic                 rapport en cas de problème
+  Guides                     guide d'utilisation
+  donnees                    VOS DONNÉES : base et identifiants (ne pas supprimer,
+                             ne pas partager)
+  sauvegardes                les sauvegardes datées
+  app                        le programme (ne rien modifier)

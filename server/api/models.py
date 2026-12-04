@@ -93,7 +93,7 @@ class Settings(models.Model):
     company_email = models.CharField(max_length=200, blank=True, default='')
     company_tax_id = models.CharField(max_length=50, blank=True, default='')        # Matricule fiscal
     company_trade_register = models.CharField(max_length=50, blank=True, default='')  # Registre de commerce
-    vat_rate = models.DecimalField(max_digits=5, decimal_places=2, default=19)
+    vat_rate = models.DecimalField(max_digits=5, decimal_places=2, default=0)
     prices_include_vat = models.BooleanField(default=True)                           # product prices are TTC
     stamp_duty = models.DecimalField(max_digits=14, decimal_places=3, default=1)     # timbre fiscal (DT)
 

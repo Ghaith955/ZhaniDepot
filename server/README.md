@@ -1,4 +1,4 @@
-# ZHANI DEPOT - Server (Django + SQLite)
+# Zhani Eaux (زهاني للمياه) - Server (Django + SQLite)
 
 JSON API for the React app in `../frontend`. Data is stored in one SQLite file (`data/depot.sqlite3`),
 so there is no separate database program to install or start.
@@ -42,4 +42,4 @@ automatically when the packaged app starts.
 ## All-in-one folder for the client
 
 From the project root: `server\.venv\Scripts\python tools\build_release.py`
-creates `release/ZhaniDepot/` and `release/ZhaniDepot.zip` (portable Python + this server + built frontend).
+creates `release/ZhaniEaux/` and `release/ZhaniEaux.zip` (portable Python + this server + built frontend).

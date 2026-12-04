@@ -86,7 +86,7 @@ export function downloadInvoice(inv, { kind = inv.kind || "sale", settings = {},
   };
 
   const co = settings.company || {};
-  const companyName = co.name || "ZHANI DEPOT";
+  const companyName = co.name || "Zhani Eaux";
   const number = inv.invoiceNumber || String(inv._id).slice(-8).toUpperCase();
   const dateStr = fmtDate(inv.createdAt);
 
@@ -211,8 +211,7 @@ export function downloadInvoice(inv, { kind = inv.kind || "sale", settings = {},
   const tw = 80, tx = PW - MR - tw, TR = 7.5;
   const rows = [
     [t("totalHT"), money(totalHT)],
-    [`${t("vat")} ${rate}%`, money(totalVAT)],
-    [t("totalTTC"), money(totalTTC)],
+    ...(Number(rate) > 0 ? [[`${t("vat")} ${rate}%`, money(totalVAT)], [t("totalTTC"), money(totalTTC)]] : []),
     ...(stamp > 0 ? [[t("stampDuty"), money(stamp)]] : [])
   ];
   const ty0 = y;

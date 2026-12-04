@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide Zhani Eaux</title>
+<style>
+  :root { --navy: #0f2740; --teal: #0e8f9c; --ink: #1b2430; --muted: #5b6675; --line: #dfe4ea; --bg: #f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 'Segoe UI', system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  header svg { width: 52px; height: 52px; flex: none; }
+  h1 { margin: 0; font-size: 26px; color: var(--navy); }
+  header p { margin: 0; color: var(--muted); }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; break-inside: avoid; }
+  h2 { margin: 0 0 10px; font-size: 19px; color: var(--navy); }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  b.k { display: inline-block; padding: 0 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-weight: 600; }
+  .note { margin-top: 10px; padding: 10px 14px; border-left: 3px solid var(--teal); background: #eef8f9; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 7px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  td:first-child { white-space: nowrap; font-weight: 600; width: 1%; padding-right: 18px; }
+  @media print { body { background: #fff; } main { padding: 0; } section { border-color: #ccc; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f2740"/>
+    <g fill="#e9eef3"><circle cx="160" cy="200" r="50"/><circle cx="256" cy="200" r="50"/><circle cx="352" cy="200" r="50"/><circle cx="160" cy="312" r="50"/><circle cx="256" cy="312" r="50"/></g>
+    <circle cx="352" cy="312" r="50" fill="#2fb5c0"/></svg>
+  <div><h1>Zhani Eaux</h1><p>Guide d'utilisation du dépôt</p></div>
+</header>
+
+<section>
+  <h2>1. Démarrer et arrêter</h2>
+  <ol>
+    <li>Double-cliquez sur <b class="k">Lancer l'application</b> (ou sur le raccourci <b>Zhani Eaux</b> du Bureau).</li>
+    <li>La première fois, choisissez votre nom d'utilisateur et votre mot de passe.</li>
+    <li>L'application s'ouvre dans sa propre fenêtre. Connectez-vous.</li>
+    <li>Pour arrêter : <b class="k">Arrêter l'application</b>. Fermer la fenêtre ne l'arrête pas : un double-clic la rouvre.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>2. Premier réglage</h2>
+  <p>Ouvrez <b>Factures › Paramètres de facturation</b> et remplissez le nom, l'adresse et le matricule fiscal : ils apparaissent sur chaque facture. La TVA est à <b>0 %</b> par défaut ; si vous la changez, les factures déjà faites gardent leur ancien taux.</p>
+</section>
+
+<section>
+  <h2>3. Le travail de chaque jour</h2>
+  <table>
+    <tr><td>Ajouter un produit</td><td><b>Produits › Ajouter un produit</b> : nom, prix d'achat, prix de vente, stock et seuil d'alerte.</td></tr>
+    <tr><td>Vendre</td><td><b>Nouvelle commande</b> (en haut) : choisissez le client, ajoutez les produits et les quantités, indiquez ce qui est payé. Le stock baisse, le reste dû s'ajoute à la dette du client et la facture FAC-… est numérotée.</td></tr>
+    <tr><td>Encaisser</td><td><b>Clients</b> › ouvrez le client › <b>Enregistrer un paiement</b> : sa dette baisse.</td></tr>
+    <tr><td>Recevoir du stock</td><td><b>Achats › Nouvel achat</b> : le stock monte et le prix d'achat est mis à jour (ACH-…).</td></tr>
+    <tr><td>Imprimer une facture</td><td><b>Factures</b> › <b>Télécharger facture</b> (PDF), puis imprimez-la.</td></tr>
+    <tr><td>Voir la journée</td><td><b>Tableau de bord</b> : ventes du jour et du mois, bénéfice, taux d'encaissement, stock bas, clients qui doivent.</td></tr>
+  </table>
+  <p class="note">Tableau de bord, niveaux de stock : rouge = rupture, orange = sous le seuil d'alerte, bleu = correct, vert-bleu = bien rempli.</p>
+</section>
+
+<section>
+  <h2>4. Sauvegardes</h2>
+  <ul>
+    <li>Une sauvegarde est faite automatiquement chaque jour au premier démarrage (les 30 dernières sont gardées).</li>
+    <li><b class="k">Sauvegarder</b> : une copie tout de suite, par exemple avant de fermer le dépôt.</li>
+    <li><b class="k">Restaurer une sauvegarde</b> : choisissez le numéro, tapez <b>OUI</b>. Les données actuelles sont copiées avant.</li>
+  </ul>
+  <p class="note">Copiez chaque semaine le dossier <b>sauvegardes</b> sur une clé USB : si le PC tombe en panne, c'est votre seule copie.</p>
+</section>
+
+<section>
+  <h2>5. Mise à jour, mot de passe, problème</h2>
+  <table>
+    <tr><td>Mettre à jour</td><td>Glissez le fichier « Mise a jour Zhani Eaux ….zip » sur <b class="k">Mettre à jour</b>, tapez <b>OUI</b>. Vos données ne sont jamais touchées.</td></tr>
+    <tr><td>Mot de passe oublié</td><td><b class="k">Changer le mot de passe</b>, puis relancez l'application.</td></tr>
+    <tr><td>Ça ne s'ouvre pas</td><td><b class="k">Arrêter l'application</b>, attendez 5 secondes, <b class="k">Lancer l'application</b>. Sinon redémarrez le PC.</td></tr>
+    <tr><td>Toujours un souci</td><td><b class="k">Diagnostic</b> crée <b>diagnostic.txt</b> : envoyez-le à votre fournisseur.</td></tr>
+  </table>
+</section>
+</main>
+</body>
+</html>

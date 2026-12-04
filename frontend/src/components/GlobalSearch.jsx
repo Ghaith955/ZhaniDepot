@@ -3,7 +3,6 @@ import { Search, Package, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { api } from '../api';
-import { Avatar } from './ui.jsx';
 
 export default function GlobalSearch() {
   const { t } = useTranslation();
@@ -49,13 +48,13 @@ export default function GlobalSearch() {
           {products.length > 0 && <div className="gs-title"><Package size={13} /> {t('products')}</div>}
           {products.map((p) => (
             <button key={p._id} className="gs-item" onMouseDown={(e) => e.preventDefault()} onClick={() => go('/products', p.name)}>
-              <Avatar name={p.name} size={28} /> {p.name}
+              {p.name}
             </button>
           ))}
           {clients.length > 0 && <div className="gs-title"><Users size={13} /> {t('clients')}</div>}
           {clients.map((c) => (
             <button key={c._id} className="gs-item" onMouseDown={(e) => e.preventDefault()} onClick={() => go('/clients', c.name)}>
-              <Avatar name={c.name} size={28} /> {c.name}
+              {c.name}
             </button>
           ))}
         </div>

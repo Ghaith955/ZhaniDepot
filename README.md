@@ -1,4 +1,4 @@
-# ZHANI DEPOT
+# Zhani Eaux (زهاني للمياه)
 
 Management app for a water and soft-drink depot: products and stock, clients and debts,
 orders, supplier purchases, and invoices (factures) with TVA, timbre fiscal and PDF export.
