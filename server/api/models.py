@@ -57,13 +57,15 @@ class Order(InvoiceFields):
     STATUSES = [('pending', 'Pending'), ('delivered', 'Delivered'), ('cancelled', 'Cancelled')]
     client = models.ForeignKey(Client, null=True, on_delete=models.SET_NULL, related_name='orders')
     status = models.CharField(max_length=20, choices=STATUSES, default='delivered')
+    previous_balance = models.DecimalField(max_digits=14, decimal_places=3, null=True, blank=True)  # client debt before this order
 
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
     product = models.ForeignKey(Product, null=True, on_delete=models.SET_NULL)
     quantity = models.PositiveIntegerField()
-    price = models.DecimalField(**MONEY)                   # sell price at the time of the order
+    price = models.DecimalField(**MONEY)                   # price charged (may be lowered on the order)
+    list_price = models.DecimalField(max_digits=14, decimal_places=3, null=True, blank=True)  # catalogue price then
     cost = models.DecimalField(**MONEY)                    # buy price at the time (for profit)
 
     class Meta:

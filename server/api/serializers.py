@@ -59,9 +59,11 @@ def order(o, client_detail='brief', product_names=False):
         c = {'_id': sid(o.client_id), 'name': o.client.name, 'type': o.client.type}
     return {
         **_invoice_fields(o), 'client': c, 'status': o.status,
+        'previousBalance': None if o.previous_balance is None else num(o.previous_balance),
         'items': [{
             '_id': sid(i.pk), 'product': _item_product(i, product_names),
             'quantity': i.quantity, 'price': num(i.price), 'cost': num(i.cost),
+            'listPrice': num(i.list_price if i.list_price is not None else i.price),
         } for i in o.items.all()],
     }
 

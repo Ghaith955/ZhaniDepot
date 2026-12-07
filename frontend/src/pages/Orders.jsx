@@ -7,7 +7,7 @@ import { useUI } from '../components/UIProvider.jsx';
 import { Modal, Field, PageHead, Empty, ErrorBox } from '../components/ui.jsx';
 import { downloadInvoice } from '../invoicePdf';
 
-const newForm = () => ({ client: '', paid: '', lines: [{ product: '', quantity: 1 }] });
+const newForm = () => ({ client: '', paid: '', lines: [{ product: '', quantity: 1, price: '' }] });
 
 export default function Orders() {
   const { t } = useTranslation();
@@ -28,15 +28,22 @@ export default function Orders() {
 
   const name = (id) => products.find((p) => p._id === id)?.name || '?';
   const price = (id) => products.find((p) => p._id === id)?.sellPrice || 0;
-  const amount = form ? form.lines.reduce((s, l) => s + price(l.product) * Number(l.quantity || 0), 0) : 0;
+  // the price of each line can be changed on this sale only (the catalogue price stays the same)
+  const linePrice = (l) => (l.price === '' ? price(l.product) : Number(l.price));
+  const amount = form ? form.lines.reduce((s, l) => s + linePrice(l) * Number(l.quantity || 0), 0) : 0;
+  // 12000 typed instead of 12.000 would bill 1000x too much
+  const tooHigh = (l) => l.product && l.price !== '' && Number(l.price) > price(l.product) * 10;
   const tot = invoiceTotals(amount, settings);
 
   const setLine = (i, k, v) =>
-    setForm({ ...form, lines: form.lines.map((l, idx) => (idx === i ? { ...l, [k]: v } : l)) });
+    setForm({ ...form, lines: form.lines.map((l, idx) => (idx !== i ? l
+      : k === 'product' ? { ...l, product: v, price: v ? String(price(v)) : '' } : { ...l, [k]: v })) });
 
   const save = async (e) => {
     e.preventDefault(); setError('');
-    const items = form.lines.filter((l) => l.product).map((l) => ({ product: l.product, quantity: Number(l.quantity) }));
+    if (form.lines.some(tooHigh)) { setError(t('priceTooHigh')); return; }
+    const items = form.lines.filter((l) => l.product)
+      .map((l) => ({ product: l.product, quantity: Number(l.quantity), price: linePrice(l) }));
     try {
       await api.post('/orders', { client: form.client, items, paid: Number(form.paid || 0) });
       setForm(null); load(); toast(t('saved'));
@@ -97,21 +104,30 @@ export default function Orders() {
             </Field>
 
             <div className="lines">
-              <span className="lines-title">{t('productsLbl')}</span>
+              <div className="line line-head"><span className="lines-title">{t('productsLbl')}</span><span>{t('qty')}</span><span>{t('unitPrice')}</span><span className="line-total">{t('total')}</span><span /></div>
               {form.lines.map((l, i) => (
                 <div className="line" key={i}>
                   <select required value={l.product} onChange={(e) => setLine(i, 'product', e.target.value)}>
                     <option value="">{t('selectProduct')}</option>
                     {products.map((p) => <option key={p._id} value={p._id}>{t('inStock', { name: p.name, n: p.stock })}</option>)}
                   </select>
-                  <input type="number" min="1" value={l.quantity} onChange={(e) => setLine(i, 'quantity', e.target.value)} />
-                  <span className="line-total">{fmt(price(l.product) * Number(l.quantity || 0))}</span>
+                  <input type="number" min="1" aria-label={t('qty')} title={t('qty')} value={l.quantity} onChange={(e) => setLine(i, 'quantity', e.target.value)} />
+                  <input type="number" min="0" step="0.001" required aria-label={t('unitPrice')} title={t('unitPrice')}
+                    className={tooHigh(l) ? 'invalid' : undefined} value={l.price} disabled={!l.product}
+                    onChange={(e) => setLine(i, 'price', e.target.value)} />
+                  <span className="line-total">{fmt(linePrice(l) * Number(l.quantity || 0))}</span>
                   {form.lines.length > 1 ? (
                     <button type="button" className="icon-btn danger" onClick={() => setForm({ ...form, lines: form.lines.filter((_, x) => x !== i) })}><X size={16} /></button>
                   ) : <span />}
+                  {tooHigh(l) ? <span className="line-note warn">{t('priceTooHigh')}</span>
+                    : l.product && l.price !== '' && Number(l.price) !== price(l.product) && (
+                    <span className="line-note">{t('catalogPrice')} {fmt(price(l.product))}
+                      {Number(l.price) < price(l.product) && <> · {t('discount')} {fmt((price(l.product) - Number(l.price)) * Number(l.quantity || 0))}</>}
+                    </span>
+                  )}
                 </div>
               ))}
-              <button type="button" className="btn small" onClick={() => setForm({ ...form, lines: [...form.lines, { product: '', quantity: 1 }] })}>
+              <button type="button" className="btn small" onClick={() => setForm({ ...form, lines: [...form.lines, { product: '', quantity: 1, price: '' }] })}>
                 <Plus size={14} /> {t('addProduct')}
               </button>
             </div>

@@ -1,5 +1,5 @@
 {
-  "appName": "Zhani Eaux",
+ "appName": "Zhani Eaux",
  "dashboard": "Dashboard",
  "products": "Products",
  "clients": "Clients",
@@ -199,5 +199,19 @@
  "pricesHT": "Excluding VAT (VAT is added)",
  "settingsNote": "Changes apply to new invoices only. Invoices already issued keep their amounts.",
  "optional": "Optional",
- "stampSignature": "Stamp and signature"
+ "stampSignature": "Stamp and signature",
+ "catalogPrice": "Catalogue price",
+ "discount": "Discount",
+ "priceTooHigh": "A price is more than 10 times the catalogue price. Prices are in dinars: type 12.000 for 12 dinars.",
+ "reference": "Ref",
+ "designation": "Description",
+ "qtyShort": "Qty",
+ "unitPriceShort": "Price",
+ "priceDiscount": "Discount",
+ "clientNo": "No.",
+ "cinMf": "ID / MF",
+ "previousDebt": "Debt",
+ "totalVatShort": "VAT",
+ "downPayment": "Paid",
+ "remainder": "Balance"
 }

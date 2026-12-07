@@ -106,3 +106,17 @@ class ApiTests(TestCase):
         first = next(o for o in self.call('get', '/orders') if o['_id'] == o0['_id'])
         self.assertEqual((first['vatRate'], first['totalVAT']), (0, 0))   # old invoice keeps its rate
         self.call('put', '/settings', {'vatRate': 101}, status=400)
+
+    def test_price_can_be_lowered_on_one_order(self):
+        self.call('put', '/settings', {'vatRate': 0, 'stampDuty': 0}, status=200)
+        before = self.call('get', '/clients/' + self.cli['_id'])['balance']
+        o = self.call('post', '/orders', {'client': self.cli['_id'], 'paid': 10,
+                                          'items': [{'product': self.product['_id'], 'quantity': 10, 'price': 4}]}, status=201)
+        self.assertEqual((o['total'], o['items'][0]['price'], o['items'][0]['listPrice']), (40, 4, 4.76))
+        self.assertEqual(o['previousBalance'], before)
+        self.assertEqual(self.call('get', '/clients/' + self.cli['_id'])['balance'], before + 30)
+        catalogue = next(p for p in self.call('get', '/products') if p['_id'] == self.product['_id'])
+        self.assertEqual(catalogue['sellPrice'], 4.76)                 # the product price is untouched
+        default = self.call('post', '/orders', {'client': self.cli['_id'], 'items': [{'product': self.product['_id'], 'quantity': 1}]}, status=201)
+        self.assertEqual(default['items'][0]['price'], 4.76)            # no price sent: catalogue price
+        self.call('post', '/orders', {'client': self.cli['_id'], 'items': [{'product': self.product['_id'], 'quantity': 1, 'price': -1}]}, status=400)

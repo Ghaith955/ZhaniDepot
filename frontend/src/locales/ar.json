@@ -1,5 +1,5 @@
 {
-  "appName": "زهاني للمياه",
+ "appName": "زهاني للمياه",
  "dashboard": "لوحة التحكم",
  "products": "المنتجات",
  "clients": "الزبائن",
@@ -199,5 +199,19 @@
  "pricesHT": "دون أداء (يضاف الأداء)",
  "settingsNote": "التغييرات تطبق على الفواتير الجديدة فقط. الفواتير الصادرة تحتفظ بمبالغها.",
  "optional": "اختياري",
- "stampSignature": "الختم والإمضاء"
+ "stampSignature": "الختم والإمضاء",
+ "catalogPrice": "سعر الكتالوج",
+ "discount": "تخفيض",
+ "priceTooHigh": "أحد الأسعار يفوق سعر الكتالوج بعشر مرات. الأسعار بالدينار: اكتب 12.000 لـ 12 دينارًا.",
+ "reference": "المرجع",
+ "designation": "التسمية",
+ "qtyShort": "الكمية",
+ "unitPriceShort": "السعر",
+ "priceDiscount": "تخفيض",
+ "clientNo": "رقم",
+ "cinMf": "ب.ت / م.ج",
+ "previousDebt": "الدين",
+ "totalVatShort": "الأداء",
+ "downPayment": "المدفوع",
+ "remainder": "الباقي"
 }

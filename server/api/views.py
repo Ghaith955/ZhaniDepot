@@ -153,17 +153,19 @@ def _create_order(request):
             wanted[product.pk] += qty
             if product.stock < wanted[product.pk]:
                 raise ApiError(f'Not enough stock for {product.name} (have {product.stock})')
-            lines.append((product, qty))
+            # the price can be lowered (or raised) on this order only; the catalogue price never changes
+            price = product.sell_price if it.get('price') in (None, '') else dec(it.get('price'), 'price', 0)
+            lines.append((product, qty, price))
 
-        amount = sum(p.sell_price * q for p, q in lines)
+        amount = sum(price * q for _, q, price in lines)
         s = Settings.get()
         totals = compute_totals(amount, s.vat_rate, s.prices_include_vat, s.stamp_duty)
         order = Order.objects.create(
-            invoice_number=next_number('FAC'), client=client, paid=paid,
+            invoice_number=next_number('FAC'), client=client, paid=paid, previous_balance=client.balance,
             vat_rate=s.vat_rate, prices_include_vat=s.prices_include_vat, stamp_duty=s.stamp_duty, **totals)
-        for product, qty in lines:
-            OrderItem.objects.create(order=order, product=product, quantity=qty,
-                                     price=product.sell_price, cost=product.buy_price)
+        for product, qty, price in lines:
+            OrderItem.objects.create(order=order, product=product, quantity=qty, price=price,
+                                     list_price=product.sell_price, cost=product.buy_price)
             Product.objects.filter(pk=product.pk).update(stock=F('stock') - qty)
         Client.objects.filter(pk=client.pk).update(balance=F('balance') + totals['total'] - paid)
 

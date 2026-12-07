@@ -1,5 +1,5 @@
 {
-  "appName": "Zhani Eaux",
+ "appName": "Zhani Eaux",
  "dashboard": "Tableau de bord",
  "products": "Produits",
  "clients": "Clients",
@@ -199,5 +199,19 @@
  "pricesHT": "HT (la TVA est ajoutée)",
  "settingsNote": "Les changements s'appliquent aux nouvelles factures uniquement. Les factures déjà émises gardent leurs montants.",
  "optional": "Facultatif",
- "stampSignature": "Cachet et signature"
+ "stampSignature": "Cachet et signature",
+ "catalogPrice": "Prix catalogue",
+ "discount": "Remise",
+ "priceTooHigh": "Un prix dépasse 10 fois le prix catalogue. Les prix sont en dinars : tapez 12.000 pour 12 dinars.",
+ "reference": "Réf",
+ "designation": "Désignation",
+ "qtyShort": "Qté",
+ "unitPriceShort": "Prix",
+ "priceDiscount": "Remise",
+ "clientNo": "N°",
+ "cinMf": "CIN / MF",
+ "previousDebt": "Dette",
+ "totalVatShort": "T.TVA",
+ "downPayment": "Acompte",
+ "remainder": "Reste"
 }
