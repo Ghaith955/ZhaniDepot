@@ -213,5 +213,6 @@
  "previousDebt": "Debt",
  "totalVatShort": "VAT",
  "downPayment": "Paid",
- "remainder": "Balance"
+ "remainder": "Balance",
+ "costTooHigh": "A cost is more than 10 times the selling price. Prices are in dinars: type 4.000 for 4 dinars."
 }

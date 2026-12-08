@@ -213,5 +213,6 @@
  "previousDebt": "الدين",
  "totalVatShort": "الأداء",
  "downPayment": "المدفوع",
- "remainder": "الباقي"
+ "remainder": "الباقي",
+ "costTooHigh": "أحد الأسعار يفوق سعر البيع بعشر مرات. الأسعار بالدينار: اكتب 4.000 لـ 4 دنانير."
 }

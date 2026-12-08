@@ -213,5 +213,6 @@
  "previousDebt": "Dette",
  "totalVatShort": "T.TVA",
  "downPayment": "Acompte",
- "remainder": "Reste"
+ "remainder": "Reste",
+ "costTooHigh": "Un coût dépasse 10 fois le prix de vente. Les prix sont en dinars : tapez 4.000 pour 4 dinars."
 }

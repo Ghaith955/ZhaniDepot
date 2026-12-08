@@ -31,6 +31,12 @@ export default function Purchases() {
   const setLine = (i, patch) =>
     setForm({ ...form, lines: form.lines.map((l, idx) => (idx === i ? { ...l, ...patch } : l)) });
 
+  // 4000 typed instead of 4.000 would record a 1000x too expensive purchase
+  const tooHigh = (l) => {
+    const p = products.find((x) => x._id === l.product);
+    return !!p && p.sellPrice > 0 && l.unitCost !== '' && Number(l.unitCost) > p.sellPrice * 10;
+  };
+
   const pickProduct = (i, id) => {
     const p = products.find((x) => x._id === id);
     setLine(i, { product: id, unitCost: p ? p.buyPrice : '' });
@@ -38,6 +44,7 @@ export default function Purchases() {
 
   const save = async (e) => {
     e.preventDefault(); setError('');
+    if (form.lines.some(tooHigh)) { setError(t('costTooHigh')); return; }
     const items = form.lines.filter((l) => l.product)
       .map((l) => ({ product: l.product, quantity: Number(l.quantity), unitCost: Number(l.unitCost) }));
     try {
@@ -85,18 +92,20 @@ export default function Purchases() {
             <Field label={t('supplierRefLong')}><input value={form.supplierRef} placeholder={t('optional')} onChange={(e) => setForm({ ...form, supplierRef: e.target.value })} /></Field>
 
             <div className="lines">
-              <span className="lines-title">{t('purchaseProductsHint')}</span>
+              <div className="line line-head"><span className="lines-title">{t('purchaseProductsHint')}</span><span>{t('qty')}</span><span>{t('unitPrice')}</span><span className="line-total">{t('total')}</span><span /></div>
               {form.lines.map((l, i) => (
                 <div className="line" key={i}>
                   <select required value={l.product} onChange={(e) => pickProduct(i, e.target.value)}>
                     <option value="">{t('selectProduct')}</option>
                     {products.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
                   </select>
-                  <input type="number" min="1" value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} />
-                  <input type="number" min="0" step="0.001" required placeholder={t('costPh')} value={l.unitCost} onChange={(e) => setLine(i, { unitCost: e.target.value })} />
+                  <input type="number" min="1" aria-label={t('qty')} title={t('qty')} value={l.quantity} onChange={(e) => setLine(i, { quantity: e.target.value })} />
+                  <input type="number" min="0" step="0.001" required aria-label={t('unitPrice')} title={t('unitPrice')} placeholder={t('costPh')} className={tooHigh(l) ? 'invalid' : undefined} value={l.unitCost} onChange={(e) => setLine(i, { unitCost: e.target.value })} />
+                  <span className="line-total">{fmt(Number(l.unitCost || 0) * Number(l.quantity || 0))}</span>
                   {form.lines.length > 1 ? (
                     <button type="button" className="icon-btn danger" onClick={() => setForm({ ...form, lines: form.lines.filter((_, x) => x !== i) })}><X size={16} /></button>
                   ) : <span />}
+                  {tooHigh(l) && <span className="line-note warn">{t('costTooHigh')}</span>}
                 </div>
               ))}
               <button type="button" className="btn small" onClick={() => setForm({ ...form, lines: [...form.lines, { product: '', quantity: 1, unitCost: '' }] })}>
